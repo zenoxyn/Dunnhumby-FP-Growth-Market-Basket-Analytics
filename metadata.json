@@ -1,0 +1,6 @@
+{
+  "name": "Dunnhumby FP-Growth Market Basket Analytics",
+  "description": "Interactive Big Data Market Basket Analysis platform migrated from septian169/bigdata-market-basket-analysis, featuring 26 PySpark FP-Growth experiment runs, association rule exploration, parameter sensitivity comparisons, and a live browser FP-Growth mining engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
