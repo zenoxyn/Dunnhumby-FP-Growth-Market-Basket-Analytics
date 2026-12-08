@@ -63,8 +63,8 @@ flowchart LR
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/bigdata-market-basket-analysis.git
-cd bigdata-market-basket-analysis
+git clone https://github.com/zenoxyn/Dunnhumby-FP-Growth-Market-Basket-Analytics
+cd Dunnhumby-FP-Growth-Market-Basket-Analytics
 
 pip install -r requirements.txt
 ```
