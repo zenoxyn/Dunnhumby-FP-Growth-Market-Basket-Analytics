@@ -2,10 +2,15 @@
 
 Discovering which products customers buy together, using **FP-Growth** on a distributed **Hadoop + Spark** pipeline.
 
+<div align="center">
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-dunnhumby--fp--growth--market--basket--a.vercel.app-000000?logo=vercel&logoColor=white)](https://dunnhumby-fp-growth-market-basket-a.vercel.app/)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
 ![Hadoop](https://img.shields.io/badge/Hadoop-66CCFF?logo=apachehadoop&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+</div>
 
 ## Overview
 
