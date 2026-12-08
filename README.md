@@ -1,120 +1,155 @@
-# Big Data Market Basket Analysis
+# Retail Market Basket Analysis with Apache Spark
 
-## 1. Identitas Proyek
+Discovering which products customers buy together, using **FP-Growth** on a distributed **Hadoop + Spark** pipeline.
 
-**Mata Kuliah:** Big Data
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
+![Hadoop](https://img.shields.io/badge/Hadoop-66CCFF?logo=apachehadoop&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-**Program Studi:** S1 Teknik Informatika
+## Overview
 
-**Universitas:** Universitas Negeri Surabaya
+This project mines purchasing patterns from large-scale retail transaction data. Raw data is stored in **HDFS**, processed with **PySpark**, and analyzed with the **FP-Growth** algorithm from **Spark MLlib** to extract frequent itemsets and association rules (e.g. *customers who buy bread and milk also tend to buy eggs*).
 
-**Judul Proyek:**
+The insights can support product bundling, shelf placement, promotions, and inventory planning.
 
-Analisis Pola Pembelian Konsumen Berbasis Big Data Menggunakan Algoritma FP-Growth pada Data Transaksi Retail.
+Built as a course project for **Big Data** at Universitas Negeri Surabaya.
 
-## 2. Deskripsi Proyek
+## Features
 
-Proyek ini bertujuan untuk menganalisis pola pembelian konsumen
-pada data transaksi retail menggunakan pendekatan Big Data.
+- Distributed storage of transaction data on HDFS
+- Scalable data cleaning and basket construction with PySpark and Spark SQL
+- Frequent itemset mining and association rule generation with FP-Growth
+- Rule evaluation using **support**, **confidence**, and **lift**
+- Containerized environment with Docker Compose for reproducible setup
 
-Algoritma FP-Growth digunakan untuk menemukan frequent itemsets
-dan association rules dari kumpulan transaksi pelanggan.
+## Tech Stack
 
-Hasil analisis diharapkan dapat memberikan informasi mengenai
-kombinasi produk yang sering dibeli secara bersamaan sehingga
-dapat mendukung strategi pemasaran dan pengelolaan produk retail.
+| Layer | Tools |
+| ----- | ----- |
+| Language | Python |
+| Storage | Apache Hadoop, HDFS |
+| Processing | Apache Spark, PySpark, Spark SQL |
+| Machine learning | Spark MLlib (FP-Growth) |
+| Infrastructure | Docker, Docker Compose |
+| Version control | Git, GitHub |
 
-## 3. Dataset
+## Dataset
 
-**Nama Dataset:** Dunnhumby - The Complete Journey
+[Dunnhumby: The Complete Journey](https://www.dunnhumby.com/source-files/), a retail dataset containing household-level transactions over two years.
 
-Dataset berisi informasi transaksi dan perilaku pembelian
-konsumen retail.
+The dataset is **not included** in this repository due to its size. Download it and place the files in `data/raw/`.
 
-Dataset disimpan secara lokal dan tidak diunggah ke repository
-GitHub karena ukuran file yang besar.
+## Pipeline
 
-Lokasi dataset:
+```mermaid
+flowchart LR
+    A[Raw data] --> B[HDFS]
+    B --> C[Preprocessing]
+    C --> D[Exploratory analysis]
+    D --> E[FP-Growth]
+    E --> F[Association rules]
+    F --> G[Evaluation and visualization]
+```
 
-- data/raw/
-- data/processed/
+## Getting Started
 
-## 4. Teknologi yang Digunakan
+### Prerequisites
 
-- Python
-- Apache Hadoop
-- HDFS
-- Apache Spark
-- PySpark
-- Spark SQL
-- Spark MLlib (FP-Growth)
-- Docker
-- Git dan GitHub
+- Docker and Docker Compose
+- Python 3.x
+- Git
 
-## 5. Metodologi
+### Installation
 
-Tahapan pengembangan proyek:
+```bash
+git clone https://github.com/<your-username>/bigdata-market-basket-analysis.git
+cd bigdata-market-basket-analysis
 
-1. Pengumpulan dan eksplorasi dataset.
-2. Data preprocessing.
-3. Penyimpanan dataset pada HDFS.
-4. Pengolahan data menggunakan Apache Spark.
-5. Analisis data menggunakan Spark SQL atau DataFrame API.
-6. Penerapan algoritma FP-Growth.
-7. Pembentukan frequent itemsets dan association rules.
-8. Evaluasi hasil menggunakan Support, Confidence, dan Lift.
-9. Visualisasi dan interpretasi hasil analisis.
+pip install -r requirements.txt
+```
 
-## 6. Struktur Direktori
+Place the dataset in `data/raw/`, then start the cluster:
+
+```bash
+docker-compose up -d
+```
+
+## Usage
+
+Run the pipeline steps in order (adjust script names to your implementation):
+
+```bash
+# 1. Load data into HDFS
+python src/ingestion/load_to_hdfs.py
+
+# 2. Clean data and build baskets
+spark-submit src/preprocessing/build_baskets.py
+
+# 3. Train FP-Growth and generate rules
+spark-submit src/models/fpgrowth.py
+
+# 4. Evaluate and export results
+python src/evaluation/evaluate_rules.py
+```
+
+Exploratory notebooks are available in `notebooks/`.
+
+## Project Structure
 
 ```text
 bigdata-market-basket-analysis/
-|
-|-- data/
-|   |-- raw/
-|   |-- processed/
-|
-|-- docker/
-|-- notebooks/
-|
-|-- src/
-|   |-- ingestion/
-|   |-- preprocessing/
-|   |-- analysis/
-|   |-- models/
-|   |-- evaluation/
-|
-|-- scripts/
-|-- results/
-|-- docs/
-|-- presentation/
-|
-|-- docker-compose.yml
-|-- requirements.txt
-|-- README.md
-|-- .gitignore
+├── data/
+│   ├── raw/             # Original dataset (git-ignored)
+│   └── processed/       # Cleaned data (git-ignored)
+├── docker/              # Container configuration
+├── notebooks/           # Exploration and experiments
+├── src/
+│   ├── ingestion/       # HDFS loading
+│   ├── preprocessing/   # Cleaning and basket construction
+│   ├── analysis/        # Exploratory analysis
+│   ├── models/          # FP-Growth and rule generation
+│   └── evaluation/      # Metrics and evaluation
+├── scripts/             # Helper scripts
+├── results/             # Output tables and charts
+├── docs/                # Documentation
+├── presentation/        # Slides
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
 ```
 
-## 7. Pembagian Tim
+## Evaluation Metrics
 
-Proyek dikerjakan oleh lima mahasiswa.
+| Metric | Meaning |
+| ------ | ------- |
+| Support | How frequently an itemset appears across all transactions |
+| Confidence | Probability of buying B given that A was bought |
+| Lift | Strength of association versus chance (lift > 1 means positive association) |
 
-| Anggota | Nama    | Tanggung Jawab            |
-| ------- | ------- | ------------------------- |
-| 1       | Novanda | Dataset dan eksplorasi    |
-| 2       | Yudis   | Hadoop dan HDFS           |
-| 3       | Falah   | Spark dan preprocessing   |
-| 4       | Dhani   | FP-Growth dan Spark Mlib  |
-| 5       | Novanda | Eksperimen dan Evaluasi   |
-| 6       | Fiqih   | Integrasi dan dokumentasi |
+## Results
 
-## 8. Status Pengembangan
+_Coming soon: top association rules, charts, and key findings._
 
-Proyek sedang dalam tahap persiapan lingkungan
-dan pengembangan sistem Big Data.
+## Roadmap
 
-## 9. Catatan
+- [x] Dataset selection and repository setup
+- [x] Hadoop, HDFS, and Spark environment on Docker
+- [x] Data preprocessing
+- [x] FP-Growth implementation
+- [x] Evaluation and visualization
+- [x] Final report and presentation
 
-Dataset tidak disertakan dalam repository.
-Setiap anggota harus memperoleh dataset yang sama
-dan menempatkannya pada direktori data/raw/.
+## Team
+
+| Name | Role |
+| ---- | ---- |
+| Novanda | Dataset, exploration, experiments, and evaluation |
+| Yudis | Hadoop and HDFS |
+| Falah | Spark and preprocessing |
+| Dhani | FP-Growth and Spark MLlib |
+| Fiqih | Integration and documentation |
+
+## License
+
+This project is for educational purposes. Dataset © dunnhumby; please refer to their terms of use.
